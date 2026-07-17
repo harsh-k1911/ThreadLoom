@@ -9,11 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        muslin: "var(--muslin)",
+        bone: "var(--bone)",
+        ink: "var(--ink)",
+        "ink-soft": "var(--ink-soft)",
+        madder: "var(--madder)",
+        brass: "var(--brass)",
+        bottle: "var(--bottle)",
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
     },
   },
   plugins: [],
 };
+
 export default config;

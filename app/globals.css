@@ -3,25 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --muslin: #f5ede0;
+  --bone: #fdfbf6;
+  --ink: #2b211a;
+  --ink-soft: #6b5f52;
+  --madder: #8c2f39;
+  --brass: #b8863b;
+  --bottle: #3f5b44;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  @apply bg-muslin font-sans text-ink antialiased;
 }

@@ -1,0 +1,45 @@
+You are building a web app for small clothing shopkeepers to manage a product
+catalog. Customers see products on WhatsApp Status with a printed code number,
+message the seller's WhatsApp with that code, and an automation (built
+separately, outside this app) looks up the product via this app's API and
+replies automatically with price/size/stock. This app is the seller-facing
+dashboard + the API that automation calls into.
+
+STACK — do not substitute or add other frameworks/libraries without asking:
+- Next.js (App Router), TypeScript
+- Supabase for database, auth (email/password), and file storage
+- Tailwind CSS for styling
+- Deployed on Vercel
+
+GUARDRAILS — follow these strictly:
+- Do not build a custom REST CRUD layer for products/leads. Use the Supabase
+  client SDK directly from the dashboard, secured by Row Level Security (RLS).
+  Only build custom API routes for the two bot-facing endpoints specified below.
+- Do not add authentication providers, OAuth, payments, billing, or admin
+  panels. Not in scope yet.
+- Do not add state management libraries (Redux, Zustand, etc.) — React state
+  and Supabase client are sufficient at this scale.
+- Keep components small and specific to this app. Do not build a generic
+  design system or component library — just the components this spec needs.
+- No placeholder/mock data left in production code paths — if something isn't
+  built yet, leave it out rather than faking it.
+- Every table query must be scoped to the logged-in seller via RLS — never
+  trust a seller_id passed from the client for anything other than the bot API
+  routes, which use a service-role key instead of a user session.
+
+DESIGN TOKENS — use these exactly, do not invent new colors/fonts:
+Colors:
+  --muslin: #F5EDE0   (background)
+  --bone: #FDFBF6     (card surfaces)
+  --ink: #2B211A      (primary text)
+  --ink-soft: #6B5F52 (secondary text)
+  --madder: #8C2F39   (primary accent — buttons, price)
+  --brass: #B8863B    (secondary accent — labels, tags)
+  --bottle: #3F5B44   (success/in-stock indicator)
+Fonts (Google Fonts):
+  Display: 'Fraunces' (optical sizing on), weight 500-600 — headings only
+  Body: 'Work Sans' — all UI text
+  Mono: 'IBM Plex Mono' — product codes only
+Signature component: product cards styled like a garment price tag — small
+punched-hole + string detail top-right, code shown in mono type like a stamp.
+Dividers between sections use a dashed line (border-style: dashed), not solid.
